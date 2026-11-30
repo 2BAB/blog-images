@@ -1,0 +1,114 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 488" width="900" height="488">
+  <defs>
+    <style>
+      .bg { fill: #FFFFFF; }
+      .group-dashed { fill: #FFFFFF; stroke: #C3CFD9; stroke-width: 2; stroke-dasharray: 8 6; }
+      .node-gray { fill: #F2F5F7; stroke: #C3CFD9; stroke-width: 2; }
+      .node-white { fill: #FFFFFF; stroke: #C3CFD9; stroke-width: 2; }
+      .node-yellow { fill: #FCF3DC; stroke: #E5B842; stroke-width: 2; }
+      .node-teal { fill: #D4EFEC; stroke: #1AAE9F; stroke-width: 2; }
+      .node-legacy { fill: #FFFFFF; stroke: #C3CFD9; stroke-width: 1.8; stroke-dasharray: 5 5; }
+      .text-group { font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", Helvetica, Arial, sans-serif; font-size: 13.5px; font-weight: 600; fill: #293845; dominant-baseline: central; }
+      .text-title { font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", Helvetica, Arial, sans-serif; font-size: 14.5px; font-weight: 600; fill: #293845; text-anchor: middle; dominant-baseline: central; }
+      .text-sub { font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", Helvetica, Arial, sans-serif; font-size: 12px; font-weight: 400; fill: #657786; text-anchor: middle; dominant-baseline: central; }
+      .text-legacy-title { font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", Helvetica, Arial, sans-serif; font-size: 12.5px; font-weight: 600; fill: #788896; text-anchor: middle; dominant-baseline: central; }
+      .text-legacy-sub { font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", Helvetica, Arial, sans-serif; font-size: 11.5px; font-weight: 400; fill: #788896; text-anchor: middle; dominant-baseline: central; }
+      .text-edge { font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", Helvetica, Arial, sans-serif; font-size: 11.5px; font-weight: 500; fill: #657786; text-anchor: middle; dominant-baseline: central; }
+      .text-edge-teal { font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", Helvetica, Arial, sans-serif; font-size: 11.5px; font-weight: 600; fill: #148F82; text-anchor: middle; dominant-baseline: central; }
+      .line-gray { fill: none; stroke: #788896; stroke-width: 2.2; }
+      .line-dashed { fill: none; stroke: #9AA8B5; stroke-width: 1.8; stroke-dasharray: 5 5; }
+      .line-teal { fill: none; stroke: #1AAE9F; stroke-width: 2.4; }
+    </style>
+  </defs>
+
+  <!-- Pure White Background -->
+  <rect width="900" height="488" class="bg" />
+
+  <!-- Upper Left Group: VS Code Official Extension -->
+  <rect x="28" y="24" width="500" height="184" rx="4" class="group-dashed" />
+  <text x="48" y="48" class="text-group">Official VS Code Extension (1.11.0)</text>
+
+  <!-- Lower Left Group: Raft + raft-acp-bridge -->
+  <rect x="28" y="232" width="500" height="150" rx="4" class="group-dashed" />
+  <text x="48" y="256" class="text-group">Raft Integration Path (GROK_SHIM_PROFILE=agy)</text>
+
+  <!-- Right Shared Group: Antigravity CLI -->
+  <rect x="676" y="24" width="196" height="358" rx="4" class="group-dashed" />
+  <text x="694" y="48" class="text-group">Antigravity CLI (agy)</text>
+
+  <!-- Upper Band Nodes -->
+  <rect x="48" y="74" width="172" height="82" rx="4" class="node-gray" />
+  <text x="134" y="104" class="text-title">Extension Host</text>
+  <text x="134" y="128" class="text-sub">Workspace · Selection · Diff</text>
+
+  <rect x="336" y="74" width="172" height="82" rx="4" class="node-white" />
+  <text x="422" y="104" class="text-title">Chat Webview</text>
+  <text x="422" y="128" class="text-sub">hub UI · Retained State</text>
+
+  <rect x="696" y="74" width="156" height="82" rx="4" class="node-gray" />
+  <text x="774" y="104" class="text-title">agy --hub</text>
+  <text x="774" y="128" class="text-sub">Internal Server &amp; Stream</text>
+
+  <!-- Upper Band Edges -->
+  <!-- Extension Host <-> Chat Webview -->
+  <path d="M 229 115 L 327 115" class="line-gray" />
+  <polygon points="222,115 232,109.8 232,120.2" fill="#788896" />
+  <polygon points="334,115 324,109.8 324,120.2" fill="#788896" />
+  <text x="278" y="96" class="text-edge">postMessage</text>
+  <text x="278" y="134" class="text-edge">Buffer &amp; Selection</text>
+
+  <!-- Chat Webview to agy hub -->
+  <path d="M 517 115 L 687 115" class="line-gray" />
+  <polygon points="510,115 520,109.8 520,120.2" fill="#788896" />
+  <polygon points="694,115 684,109.8 684,120.2" fill="#788896" />
+  <rect x="546" y="85" width="112" height="20" fill="#FFFFFF" />
+  <text x="602" y="96" class="text-edge">WebSocket</text>
+  <rect x="540" y="124" width="124" height="20" fill="#FFFFFF" />
+  <text x="602" y="134" class="text-edge">State Stream &amp; RPC</text>
+
+  <!-- Extension Host to agy hub process management -->
+  <path d="M 134 156 L 134 184 L 774 184 L 774 165" class="line-dashed" />
+  <polygon points="774,158 769,167.5 779,167.5" fill="#9AA8B5" />
+  <rect x="262" y="174" width="196" height="20" fill="#FFFFFF" />
+  <text x="360" y="184" class="text-edge">spawn · --add-dir · Health Check</text>
+
+  <!-- Lower Band Nodes -->
+  <rect x="48" y="278" width="172" height="82" rx="4" class="node-gray" />
+  <text x="134" y="308" class="text-title">Raft (GrokDriver)</text>
+  <text x="134" y="332" class="text-sub">Built-in Chat &amp; Tool UI</text>
+
+  <rect x="336" y="278" width="172" height="82" rx="4" class="node-yellow" />
+  <text x="422" y="308" class="text-title">raft-acp-bridge</text>
+  <text x="422" y="332" class="text-sub">Concurrent prompt · resume</text>
+
+  <rect x="696" y="278" width="156" height="82" rx="4" class="node-teal" />
+  <text x="774" y="308" class="text-title">agy acp</text>
+  <text x="774" y="332" class="text-sub">Built-in ACP (1.5.0+)</text>
+
+  <!-- Lower Band Edges -->
+  <!-- Raft <-> raft-acp-bridge -->
+  <path d="M 229 319 L 327 319" class="line-gray" />
+  <polygon points="222,319 232,313.8 232,324.2" fill="#788896" />
+  <polygon points="334,319 324,313.8 324,324.2" fill="#788896" />
+  <text x="278" y="300" class="text-edge">stdio (ACP)</text>
+  <text x="278" y="338" class="text-edge">_x.ai/interject</text>
+
+  <!-- raft-acp-bridge <-> agy acp -->
+  <path d="M 517 319 L 687 319" class="line-teal" />
+  <polygon points="510,319 520,313.8 520,324.2" fill="#1AAE9F" />
+  <polygon points="694,319 684,313.8 684,324.2" fill="#1AAE9F" />
+  <rect x="556" y="289" width="92" height="20" fill="#FFFFFF" />
+  <text x="602" y="300" class="text-edge-teal">stdio (ACP)</text>
+  <rect x="526" y="328" width="152" height="20" fill="#FFFFFF" />
+  <text x="602" y="338" class="text-edge-teal">Default · Sessions &amp; Auth</text>
+
+  <!-- Bottom Legacy Standalone ACP Fallback -->
+  <rect x="516" y="406" width="356" height="58" rx="4" class="node-legacy" />
+  <text x="694" y="425" class="text-legacy-title">Legacy Standalone Server (No Longer Needed)</text>
+  <text x="694" y="446" class="text-legacy-sub">agy_acp_server.par (1.1.1) + localharness_external</text>
+
+  <path d="M 372 360 L 372 435 L 507 435" class="line-dashed" />
+  <polygon points="514,435 504.5,430 504.5,440" fill="#9AA8B5" />
+  <rect x="384" y="408" width="122" height="18" fill="#FFFFFF" />
+  <text x="445" y="417" class="text-edge">AGY_ACP_BIN fallback</text>
+</svg>
